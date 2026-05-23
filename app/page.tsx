@@ -24,7 +24,7 @@ import {
   X,
 } from "lucide-react";
 
-const whatsappNumber = "92XXXXXXXXXX";
+const whatsappNumber = "923353210177";
 const whatsappBase = `https://wa.me/${whatsappNumber}`;
 
 const navLinks = [
