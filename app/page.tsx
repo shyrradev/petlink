@@ -168,10 +168,11 @@ const pricing = [
 ];
 
 const sectionVariants: Variants = {
-  hidden: { opacity: 0, y: 34 },
+  hidden: { opacity: 0, y: 34, rotate: -0.6 },
   visible: {
     opacity: 1,
     y: 0,
+    rotate: 0,
     transition: { duration: 0.65, ease: [0.22, 1, 0.36, 1] },
   },
 };
@@ -212,6 +213,50 @@ function SectionReveal({
   );
 }
 
+function DoodleFilters() {
+  return (
+    <svg aria-hidden="true" className="pointer-events-none fixed h-0 w-0">
+      <filter id="roughen">
+        <feTurbulence
+          type="fractalNoise"
+          baseFrequency="0.025"
+          numOctaves="3"
+          seed="7"
+        />
+        <feDisplacementMap in="SourceGraphic" scale="2.5" />
+      </filter>
+      <filter id="tinyRoughen">
+        <feTurbulence
+          type="fractalNoise"
+          baseFrequency="0.055"
+          numOctaves="2"
+          seed="11"
+        />
+        <feDisplacementMap in="SourceGraphic" scale="1.15" />
+      </filter>
+    </svg>
+  );
+}
+
+function RoughBox({
+  children,
+  className = "",
+  rotate = "-0.45deg",
+}: {
+  children: React.ReactNode;
+  className?: string;
+  rotate?: string;
+}) {
+  return (
+    <div
+      className={`rough-box ${className}`}
+      style={{ "--rough-rotate": rotate } as React.CSSProperties}
+    >
+      {children}
+    </div>
+  );
+}
+
 function WhatsAppButton({
   children = "Order on WhatsApp",
   className = "",
@@ -228,11 +273,11 @@ function WhatsAppButton({
       href={buildWhatsAppUrl(message)}
       target="_blank"
       rel="noreferrer"
-      className={`inline-flex items-center justify-center gap-2 rounded-full bg-petGreen px-5 py-3 text-sm font-extrabold text-white shadow-lg shadow-green-700/20 transition hover:bg-green-700 focus:outline-none focus:ring-4 focus:ring-green-300 ${className}`}
-      animate={pulse ? { scale: [1, 1.025, 1] } : undefined}
+      className={`doodle-button bg-[#1DAA55] text-white ${className}`}
+      animate={pulse ? { rotate: [-1, 1, -1], y: [0, -2, 0] } : undefined}
       transition={
         pulse
-          ? { duration: 2.6, repeat: Infinity, ease: "easeInOut" }
+          ? { duration: 2.4, repeat: Infinity, ease: "easeInOut" }
           : undefined
       }
     >
@@ -242,17 +287,30 @@ function WhatsAppButton({
   );
 }
 
+function LogoMark() {
+  return (
+    <span className="rough-logo relative block h-14 w-14 shrink-0 overflow-hidden bg-white sm:h-16 sm:w-16">
+      <Image
+        src="/images/logopetlink-mark.png"
+        alt=""
+        fill
+        sizes="(min-width: 640px) 64px, 56px"
+        className="object-cover"
+        priority
+      />
+    </span>
+  );
+}
+
 function Logo() {
   return (
-    <a href="#top" className="flex items-center gap-3" aria-label="PetLink home">
-      <span className="grid h-11 w-11 place-items-center rounded-2xl bg-petNavy text-petGold shadow-soft">
-        <PawPrint className="h-6 w-6" aria-hidden="true" />
-      </span>
+    <a href="#top" className="group flex items-center gap-3" aria-label="PetLink home">
+      <LogoMark />
       <span className="leading-tight">
-        <span className="block text-lg font-black tracking-tight text-petNavy">
+        <span className="font-display block text-2xl font-black text-[var(--ink)] group-hover:rotate-[-1deg]">
           PetLink
         </span>
-        <span className="block text-[11px] font-bold uppercase tracking-[0.18em] text-slate-500">
+        <span className="block max-w-[11rem] text-[11px] font-black uppercase tracking-[0.11em] text-[var(--muted-ink)] sm:max-w-none sm:text-xs sm:tracking-[0.2em]">
           Love them. Protect them.
         </span>
       </span>
@@ -260,50 +318,233 @@ function Logo() {
   );
 }
 
+function DoodlePetHero() {
+  return (
+    <RoughBox className="paper-card relative min-h-[390px] rotate-[1deg] overflow-hidden p-5 text-[var(--ink)] sm:min-h-[520px] sm:p-8">
+      <div className="absolute left-6 top-7 rotate-[-10deg] text-sm font-black uppercase tracking-[0.22em] text-[var(--teal)]">
+        tap / scan / home
+      </div>
+      <svg
+        viewBox="0 0 650 570"
+        className="mx-auto mt-10 h-auto w-full max-w-[620px] overflow-visible"
+        aria-hidden="true"
+      >
+        <g
+          fill="none"
+          stroke="currentColor"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          strokeWidth="12"
+          filter="url(#roughen)"
+        >
+          <path d="M92 399c18-77 49-140 92-183" />
+          <path d="M160 212c-57-59-34-122 45-157 40-18 87-19 122 19 47-6 89 9 105 45 25 56-10 127-86 159" />
+          <path d="M166 136c12 80-13 143-54 144-31 0-66-58-55-101 9-35 42-62 109-43Z" />
+          <path d="M230 171c5 45-7 77-34 95" />
+          <path d="M289 142c16-10 50-17 82-3" />
+          <path d="M333 194c31 20 80 0 77-45" />
+          <path d="M379 144c23-15 48-5 47 17" />
+          <path d="M258 218c10 23 59 33 89 8" />
+        </g>
+        <g filter="url(#roughen)">
+          <path
+            d="M150 288c67 31 142 35 215 11"
+            fill="none"
+            stroke="var(--teal)"
+            strokeLinecap="round"
+            strokeWidth="30"
+          />
+          <path
+            d="M150 288c67 31 142 35 215 11"
+            fill="none"
+            stroke="var(--ink)"
+            strokeLinecap="round"
+            strokeWidth="8"
+          />
+          <path
+            d="M256 322c-4 31 7 51 28 51 19 0 32-19 25-51"
+            fill="white"
+            stroke="var(--ink)"
+            strokeLinecap="round"
+            strokeWidth="8"
+          />
+          <circle
+            cx="281"
+            cy="414"
+            r="55"
+            fill="var(--teal)"
+            stroke="var(--ink)"
+            strokeWidth="9"
+          />
+          <path
+            d="M253 393c24-20 52-19 75 0M264 410c15-12 34-13 51 0"
+            fill="none"
+            stroke="var(--ink)"
+            strokeLinecap="round"
+            strokeWidth="8"
+          />
+          <text
+            x="281"
+            y="446"
+            textAnchor="middle"
+            className="font-display fill-[var(--ink)] text-[42px]"
+          >
+            NFC
+          </text>
+        </g>
+        <g
+          fill="none"
+          stroke="currentColor"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          strokeWidth="12"
+          filter="url(#roughen)"
+        >
+          <path d="M378 424c20-72 39-127 84-171" />
+          <path d="M426 255c24-47 132-54 179 3 35 43 44 114 42 172" />
+          <path d="M450 256l-2-74 54 45" />
+          <path d="M591 249l29-70 42 80" />
+          <path d="M489 305c14-28 39-27 51 0" />
+          <path d="M592 305c13-27 38-28 50-1" />
+          <path d="M538 345c13 20 43 21 57 0" />
+          <path d="M564 345v23" />
+          <path d="M427 341h-52M426 374h-61M642 335h58M642 369h54" />
+        </g>
+        <g filter="url(#roughen)">
+          <path
+            d="M472 382c60 21 113 20 164-1"
+            fill="none"
+            stroke="var(--coral)"
+            strokeLinecap="round"
+            strokeWidth="28"
+          />
+          <path
+            d="M472 382c60 21 113 20 164-1"
+            fill="none"
+            stroke="var(--ink)"
+            strokeLinecap="round"
+            strokeWidth="8"
+          />
+          <path
+            d="M541 403c-3 23 8 37 25 37 17-1 27-15 23-38"
+            fill="white"
+            stroke="var(--ink)"
+            strokeLinecap="round"
+            strokeWidth="7"
+          />
+          <circle
+            cx="566"
+            cy="482"
+            r="44"
+            fill="var(--coral)"
+            stroke="var(--ink)"
+            strokeWidth="8"
+          />
+          <path
+            d="M544 464c16-15 33-15 49 0M552 478c9-8 24-8 31 0"
+            fill="none"
+            stroke="var(--ink)"
+            strokeLinecap="round"
+            strokeWidth="7"
+          />
+          <text
+            x="566"
+            y="508"
+            textAnchor="middle"
+            className="font-display fill-[var(--ink)] text-[31px]"
+          >
+            NFC
+          </text>
+        </g>
+        <path
+          d="M469 93c-24-67 66-74 44-1 57-42 88 34-21 91"
+          fill="none"
+          stroke="var(--coral)"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          strokeWidth="14"
+          filter="url(#roughen)"
+        />
+        <path
+          d="M37 76c44-27 73-26 104 6"
+          fill="none"
+          stroke="var(--mustard)"
+          strokeDasharray="10 18"
+          strokeLinecap="round"
+          strokeWidth="8"
+        />
+      </svg>
+      <RoughBox className="absolute bottom-5 left-5 max-w-[14rem] bg-[var(--mustard)] p-4 text-[var(--ink)]">
+        <p className="font-display text-xl font-black leading-5">Someone scanned!</p>
+        <p className="mt-1 text-sm font-bold">Owner notified by WhatsApp</p>
+      </RoughBox>
+      <RoughBox
+        rotate="1.2deg"
+        className="absolute right-5 top-6 hidden bg-white p-4 text-[var(--ink)] sm:block"
+      >
+        <QrCode className="h-10 w-10" aria-hidden="true" />
+        <p className="font-display mt-1 text-lg font-black">QR + NFC</p>
+      </RoughBox>
+    </RoughBox>
+  );
+}
+
+function DoodleIcon({
+  children,
+  className = "",
+}: {
+  children: React.ReactNode;
+  className?: string;
+}) {
+  return (
+    <span className={`rough-circle grid place-items-center ${className}`}>
+      {children}
+    </span>
+  );
+}
+
 function PhoneMockup({ mode }: { mode: "normal" | "lost" }) {
   const lost = mode === "lost";
 
   return (
-    <div
-      className={`relative mx-auto w-full max-w-[330px] rounded-[2.2rem] border-[10px] border-petNavy bg-petNavy p-2 shadow-soft ${
-        lost ? "rotate-0 lg:rotate-2" : "rotate-0 lg:-rotate-2"
+    <RoughBox
+      rotate={lost ? "1.3deg" : "-1deg"}
+      className={`paper-card mx-auto w-full max-w-[340px] p-4 text-[var(--ink)] ${
+        lost ? "bg-[#fff5ef]" : "bg-white"
       }`}
     >
-      <div className="absolute left-1/2 top-2 z-10 h-5 w-24 -translate-x-1/2 rounded-b-2xl bg-petNavy" />
-      <div className="min-h-[620px] overflow-hidden rounded-[1.55rem] bg-white">
+      <div className="rough-phone mx-auto overflow-hidden bg-[var(--paper)]">
         <div
-          className={`px-5 pb-5 pt-8 ${
+          className={`p-5 ${
             lost
-              ? "bg-gradient-to-br from-red-600 to-red-500 text-white"
-              : "bg-gradient-to-br from-petBlue to-petNavy text-white"
+              ? "bg-[var(--coral)] text-[var(--ink)]"
+              : "bg-[var(--teal)] text-[var(--ink)]"
           }`}
         >
-          <div className="flex items-center justify-between text-xs font-bold opacity-90">
+          <div className="flex items-center justify-between text-sm font-black">
             <span>petlink.pk/max</span>
             <QrCode className="h-5 w-5" aria-hidden="true" />
           </div>
           {lost ? (
             <div className="mt-6 space-y-3">
-              <span className="inline-flex rounded-full bg-white/18 px-3 py-1 text-xs font-black uppercase tracking-[0.14em]">
+              <span className="doodle-chip bg-white text-[var(--ink)]">
                 Lost alert
               </span>
-              <h3 className="text-2xl font-black leading-tight">
+              <h3 className="font-display text-4xl font-black leading-tight">
                 Max is LOST
               </h3>
-              <p className="text-sm font-semibold text-white/90">
+              <p className="text-base font-black">
                 Please help us bring Max home!
               </p>
             </div>
           ) : (
             <div className="mt-6 flex items-center gap-4">
-              <div className="grid h-20 w-20 place-items-center rounded-full bg-white/18 ring-4 ring-white/25">
-                <PawPrint className="h-10 w-10 text-petGold" aria-hidden="true" />
-              </div>
+              <DoodleIcon className="h-20 w-20 bg-white text-[var(--ink)]">
+                <PawPrint className="h-11 w-11" aria-hidden="true" />
+              </DoodleIcon>
               <div>
-                <h3 className="text-2xl font-black">Max</h3>
-                <p className="text-sm font-semibold text-white/85">
-                  Golden Retriever, 3 yrs
-                </p>
+                <h3 className="font-display text-4xl font-black">Max</h3>
+                <p className="text-sm font-black">Golden Retriever, 3 yrs</p>
               </div>
             </div>
           )}
@@ -312,44 +553,42 @@ function PhoneMockup({ mode }: { mode: "normal" | "lost" }) {
         <div className="space-y-4 p-5">
           {lost ? (
             <>
-              <div className="rounded-2xl border border-red-100 bg-red-50 p-4">
-                <p className="text-xs font-black uppercase tracking-[0.14em] text-red-600">
+              <RoughBox className="bg-white p-4">
+                <p className="text-xs font-black uppercase tracking-[0.18em] text-[var(--coral-dark)]">
                   Reward
                 </p>
-                <p className="mt-1 text-2xl font-black text-petNavy">
+                <p className="font-display mt-1 text-3xl font-black">
                   Rs 5,000
                 </p>
-              </div>
-              <div className="rounded-2xl bg-slate-50 p-4">
-                <p className="text-xs font-black uppercase tracking-[0.14em] text-slate-500">
+              </RoughBox>
+              <RoughBox rotate="0.8deg" className="bg-white p-4">
+                <p className="text-xs font-black uppercase tracking-[0.18em] text-[var(--muted-ink)]">
                   Last Seen
                 </p>
-                <p className="mt-1 font-extrabold text-petNavy">
-                  Karachi, Today 3:12 PM
-                </p>
-              </div>
+                <p className="mt-1 font-black">Karachi, Today 3:12 PM</p>
+              </RoughBox>
               <div className="grid grid-cols-2 gap-3">
-                <button className="inline-flex items-center justify-center gap-2 rounded-2xl bg-petGreen px-3 py-3 text-sm font-black text-white">
+                <button className="doodle-mini-button bg-[#1DAA55] text-white">
                   <Phone className="h-4 w-4" aria-hidden="true" />
                   Call Owner
                 </button>
-                <button className="inline-flex items-center justify-center gap-2 rounded-2xl bg-petNavy px-3 py-3 text-sm font-black text-white">
+                <button className="doodle-mini-button bg-[var(--ink)] text-white">
                   <MessageCircle className="h-4 w-4" aria-hidden="true" />
                   WhatsApp
                 </button>
               </div>
-              <div className="rounded-2xl bg-amber-50 p-4 text-sm font-semibold leading-6 text-amber-900">
+              <RoughBox className="bg-[var(--mustard)] p-4 text-sm font-black leading-6">
                 Do not chase. Please call the owner if you spot Max.
-              </div>
+              </RoughBox>
             </>
           ) : (
             <>
               <div className="grid grid-cols-2 gap-3">
-                <button className="inline-flex items-center justify-center gap-2 rounded-2xl bg-petGreen px-3 py-3 text-sm font-black text-white">
+                <button className="doodle-mini-button bg-[#1DAA55] text-white">
                   <Phone className="h-4 w-4" aria-hidden="true" />
                   Call Owner
                 </button>
-                <button className="inline-flex items-center justify-center gap-2 rounded-2xl bg-petNavy px-3 py-3 text-sm font-black text-white">
+                <button className="doodle-mini-button bg-[var(--ink)] text-white">
                   <MessageCircle className="h-4 w-4" aria-hidden="true" />
                   WhatsApp
                 </button>
@@ -362,24 +601,27 @@ function PhoneMockup({ mode }: { mode: "normal" | "lost" }) {
                 ["Vaccination", "Up to date"],
                 ["Vet", "Happy Paws Clinic"],
                 ["Last Seen", "Karachi"],
-              ].map(([label, value]) => (
-                <div
+              ].map(([label, value], index) => (
+                <RoughBox
                   key={label}
-                  className="flex items-start justify-between gap-4 rounded-2xl bg-slate-50 p-3"
+                  rotate={index % 2 === 0 ? "-0.7deg" : "0.8deg"}
+                  className="bg-white p-3"
                 >
-                  <span className="text-xs font-black uppercase tracking-[0.12em] text-slate-500">
-                    {label}
-                  </span>
-                  <span className="max-w-[58%] text-right text-sm font-extrabold text-petNavy">
-                    {value}
-                  </span>
-                </div>
+                  <div className="flex items-start justify-between gap-4">
+                    <span className="text-xs font-black uppercase tracking-[0.16em] text-[var(--muted-ink)]">
+                      {label}
+                    </span>
+                    <span className="max-w-[58%] text-right text-sm font-black">
+                      {value}
+                    </span>
+                  </div>
+                </RoughBox>
               ))}
             </>
           )}
         </div>
       </div>
-    </div>
+    </RoughBox>
   );
 }
 
@@ -404,64 +646,71 @@ function OrderForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="grid gap-4 rounded-[2rem] bg-white p-5 shadow-soft md:grid-cols-2 md:p-7">
-      <label className="space-y-2">
-        <span className="text-sm font-black text-petNavy">Your name</span>
-        <input
-          name="name"
-          required
-          placeholder="Ali Raza"
-          className="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm font-semibold outline-none transition focus:border-petBlue focus:ring-4 focus:ring-blue-100"
-        />
-      </label>
-      <label className="space-y-2">
-        <span className="text-sm font-black text-petNavy">City</span>
-        <input
-          name="city"
-          required
-          placeholder="Karachi"
-          className="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm font-semibold outline-none transition focus:border-petBlue focus:ring-4 focus:ring-blue-100"
-        />
-      </label>
-      <label className="space-y-2">
-        <span className="text-sm font-black text-petNavy">Phone</span>
-        <input
-          name="phone"
-          required
-          placeholder="03XX-XXXXXXX"
-          className="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm font-semibold outline-none transition focus:border-petBlue focus:ring-4 focus:ring-blue-100"
-        />
-      </label>
-      <label className="space-y-2">
-        <span className="text-sm font-black text-petNavy">Pet name</span>
-        <input
-          name="pet"
-          required
-          placeholder="Max"
-          className="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm font-semibold outline-none transition focus:border-petBlue focus:ring-4 focus:ring-blue-100"
-        />
-      </label>
-      <label className="space-y-2 md:col-span-2">
-        <span className="text-sm font-black text-petNavy">Choose tag</span>
-        <select
-          name="plan"
-          value={plan}
-          onChange={(event) => setPlan(event.target.value)}
-          className="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm font-semibold outline-none transition focus:border-petBlue focus:ring-4 focus:ring-blue-100"
+    <RoughBox className="paper-card p-5 md:p-7">
+      <form onSubmit={handleSubmit} className="grid gap-4 md:grid-cols-2">
+        <label className="space-y-2">
+          <span className="field-label">Your name</span>
+          <input name="name" required placeholder="Ali Raza" className="field-doodle" />
+        </label>
+        <label className="space-y-2">
+          <span className="field-label">City</span>
+          <input name="city" required placeholder="Karachi" className="field-doodle" />
+        </label>
+        <label className="space-y-2">
+          <span className="field-label">Phone</span>
+          <input
+            name="phone"
+            required
+            placeholder="03XX-XXXXXXX"
+            className="field-doodle"
+          />
+        </label>
+        <label className="space-y-2">
+          <span className="field-label">Pet name</span>
+          <input name="pet" required placeholder="Max" className="field-doodle" />
+        </label>
+        <label className="space-y-2 md:col-span-2">
+          <span className="field-label">Choose tag</span>
+          <select
+            name="plan"
+            value={plan}
+            onChange={(event) => setPlan(event.target.value)}
+            className="field-doodle"
+          >
+            {plans.map((item) => (
+              <option key={item}>{item}</option>
+            ))}
+          </select>
+        </label>
+        <button
+          type="submit"
+          className="doodle-button bg-[#1DAA55] text-white md:col-span-2"
         >
-          {plans.map((item) => (
-            <option key={item}>{item}</option>
-          ))}
-        </select>
-      </label>
-      <button
-        type="submit"
-        className="inline-flex items-center justify-center gap-2 rounded-full bg-petGreen px-6 py-4 text-base font-black text-white shadow-lg shadow-green-700/20 transition hover:bg-green-700 focus:outline-none focus:ring-4 focus:ring-green-300 md:col-span-2"
-      >
-        <MessageCircle className="h-5 w-5" aria-hidden="true" />
-        Send Order on WhatsApp
-      </button>
-    </form>
+          <MessageCircle className="h-5 w-5" aria-hidden="true" />
+          Send Order on WhatsApp
+        </button>
+      </form>
+    </RoughBox>
+  );
+}
+
+function DoodleDivider({ flip = false }: { flip?: boolean }) {
+  return (
+    <svg
+      viewBox="0 0 1200 80"
+      preserveAspectRatio="none"
+      aria-hidden="true"
+      className={`h-12 w-full text-[var(--ink)] ${flip ? "scale-y-[-1]" : ""}`}
+    >
+      <path
+        d="M0 42c124 26 225-18 348 5 121 23 207 44 343 10 112-29 232-43 337-10 65 21 119 18 172 3"
+        fill="none"
+        stroke="currentColor"
+        strokeLinecap="round"
+        strokeWidth="5"
+        filter="url(#roughen)"
+      />
+    </svg>
   );
 }
 
@@ -470,86 +719,96 @@ export default function Home() {
   const headlineWords = "Find my pet. Give them a voice.".split(" ");
 
   return (
-    <main id="top" className="min-h-screen overflow-hidden bg-petBg pb-20 md:pb-0">
-      <header className="fixed inset-x-0 top-0 z-50 border-b border-white/70 bg-white/88 backdrop-blur-xl">
-        <nav className="mx-auto flex h-20 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-          <Logo />
-          <div className="hidden items-center gap-8 md:flex">
-            {navLinks.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                className="text-sm font-extrabold text-slate-600 transition hover:text-petBlue"
-              >
-                {link.label}
-              </a>
-            ))}
-          </div>
-          <div className="hidden md:block">
-            <WhatsAppButton className="px-5 py-3" />
-          </div>
-          <button
-            type="button"
-            aria-label="Open menu"
-            onClick={() => setMobileOpen((open) => !open)}
-            className="grid h-11 w-11 place-items-center rounded-full border border-slate-200 bg-white text-petNavy shadow-sm md:hidden"
-          >
-            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-          </button>
-        </nav>
-        {mobileOpen ? (
-          <div className="border-t border-slate-100 bg-white px-4 py-4 shadow-soft md:hidden">
-            <div className="mx-auto grid max-w-7xl gap-3">
+    <main id="top" className="paper-bg min-h-screen overflow-hidden pb-24 md:pb-0">
+      <DoodleFilters />
+
+      <header className="fixed inset-x-0 top-0 z-50 bg-[rgba(255,248,226,0.78)] px-3 py-3 backdrop-blur-sm">
+        <RoughBox className="mx-auto max-w-7xl bg-[rgba(255,248,226,0.94)] px-4 py-3 backdrop-blur-md">
+          <nav className="flex items-center justify-between gap-3">
+            <Logo />
+            <div className="hidden items-center gap-2 md:flex">
+              {navLinks.map((link, index) => (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  className="nav-doodle-link"
+                  style={
+                    { "--rough-rotate": index % 2 ? "0.7deg" : "-0.6deg" } as React.CSSProperties
+                  }
+                >
+                  {link.label}
+                </a>
+              ))}
+            </div>
+            <div className="hidden md:block">
+              <WhatsAppButton className="px-5 py-3" />
+            </div>
+            <button
+              type="button"
+              aria-label="Open menu"
+              onClick={() => setMobileOpen((open) => !open)}
+              className="doodle-icon-button md:hidden"
+            >
+              {mobileOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+            </button>
+          </nav>
+          {mobileOpen ? (
+            <motion.div
+              initial={{ opacity: 0, y: -8 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="mt-4 grid gap-3 md:hidden"
+            >
               {navLinks.map((link) => (
                 <a
                   key={link.href}
                   href={link.href}
                   onClick={() => setMobileOpen(false)}
-                  className="rounded-2xl bg-slate-50 px-4 py-3 text-sm font-black text-petNavy"
+                  className="nav-doodle-link bg-white"
                 >
                   {link.label}
                 </a>
               ))}
               <WhatsAppButton className="w-full" />
-            </div>
-          </div>
-        ) : null}
+            </motion.div>
+          ) : null}
+        </RoughBox>
       </header>
 
-      <section className="relative min-h-[92vh] px-4 pt-28 sm:px-6 lg:px-8">
-        <div className="absolute inset-0 -z-10 overflow-hidden">
-          <div className="absolute left-[-14rem] top-28 h-96 w-96 rounded-full bg-blue-100/70 blur-3xl" />
-          <div className="absolute right-[-10rem] top-36 h-96 w-96 rounded-full bg-amber-100/80 blur-3xl" />
-          <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-white to-transparent" />
+      <section className="relative px-4 pb-20 pt-32 sm:px-6 lg:px-8">
+        <div className="pointer-events-none absolute inset-0 overflow-hidden">
+          <span className="doodle-star left-[6%] top-36" />
+          <span className="doodle-star right-[9%] top-32 rotate-45" />
+          <span className="absolute bottom-24 left-[8%] rotate-[-18deg] text-6xl text-[var(--coral)]">
+            !
+          </span>
         </div>
-
-        <div className="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-[1fr_0.9fr]">
+        <div className="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-[0.95fr_1.05fr]">
           <motion.div
             initial="hidden"
             animate="visible"
             variants={staggerContainer}
-            className="max-w-3xl"
+            className="relative z-10 max-w-3xl"
           >
             <motion.div
               variants={sectionVariants}
-              className="mb-5 inline-flex items-center gap-2 rounded-full border border-blue-100 bg-white px-4 py-2 text-xs font-black uppercase tracking-[0.18em] text-petBlue shadow-sm"
+              className="mb-5 inline-flex rotate-[-1.5deg] items-center gap-2 bg-[var(--mustard)] px-4 py-2 text-sm font-black uppercase tracking-[0.18em] text-[var(--ink)] rough-underline"
             >
               <ShieldCheck className="h-4 w-4" aria-hidden="true" />
               NFC + QR Pet ID Tags
             </motion.div>
-            <h1 className="flex flex-wrap gap-x-3 text-5xl font-black leading-[1.02] tracking-normal text-petNavy sm:text-6xl lg:text-7xl">
+            <h1 className="font-display flex flex-wrap gap-x-4 text-6xl font-black leading-[0.88] text-[var(--ink)] sm:text-7xl lg:text-8xl">
               {headlineWords.map((word, index) => (
                 <motion.span
                   key={`${word}-${index}`}
                   variants={{
-                    hidden: { opacity: 0, y: 30, filter: "blur(8px)" },
+                    hidden: { opacity: 0, y: 30, rotate: index % 2 ? 3 : -3 },
                     visible: {
                       opacity: 1,
                       y: 0,
-                      filter: "blur(0px)",
+                      rotate: index % 2 ? -1 : 1,
                       transition: {
-                        duration: 0.6,
-                        delay: index * 0.09,
+                        duration: 0.55,
+                        delay: index * 0.08,
                         ease: [0.22, 1, 0.36, 1],
                       },
                     },
@@ -561,345 +820,273 @@ export default function Home() {
             </h1>
             <motion.p
               variants={sectionVariants}
-              className="mt-6 max-w-2xl text-lg font-semibold leading-8 text-slate-600 sm:text-xl"
+              className="mt-7 max-w-2xl text-2xl font-black leading-9 text-[var(--muted-ink)]"
             >
               NFC + QR Pet ID Tags that instantly show your pet&apos;s profile
               to anyone who finds them — no app needed.
             </motion.p>
             <motion.div variants={sectionVariants} className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <WhatsAppButton className="px-7 py-4 text-base" pulse />
-              <a
-                href="#how-it-works"
-                className="inline-flex items-center justify-center gap-2 rounded-full border-2 border-petNavy px-7 py-4 text-base font-black text-petNavy transition hover:border-petBlue hover:text-petBlue"
-              >
+              <WhatsAppButton className="px-7 py-4 text-lg" pulse />
+              <a href="#how-it-works" className="doodle-button bg-white text-[var(--ink)]">
                 See How It Works
               </a>
             </motion.div>
             <motion.div
               variants={sectionVariants}
-              className="mt-8 flex flex-wrap gap-2"
+              className="mt-8 flex flex-wrap gap-3"
               aria-label="PetLink trust signals"
             >
-              {trustItems.map((item) => (
+              {trustItems.map((item, index) => (
                 <span
                   key={item}
-                  className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-extrabold text-slate-600 shadow-sm"
+                  className="doodle-chip bg-white text-[var(--ink)]"
+                  style={
+                    { "--rough-rotate": index % 2 ? "0.8deg" : "-0.8deg" } as React.CSSProperties
+                  }
                 >
-                  <CheckCircle2 className="h-4 w-4 text-petGreen" aria-hidden="true" />
+                  <CheckCircle2 className="h-4 w-4 text-[#1DAA55]" aria-hidden="true" />
                   {item}
                 </span>
               ))}
             </motion.div>
           </motion.div>
-
           <motion.div
-            initial={{ opacity: 0, x: 42, scale: 0.96 }}
-            animate={{ opacity: 1, x: 0, scale: 1 }}
+            initial={{ opacity: 0, x: 42, rotate: 4 }}
+            animate={{ opacity: 1, x: 0, rotate: 0 }}
             transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-            className="relative"
           >
-            <div className="absolute -left-5 top-8 z-10 hidden rounded-3xl bg-white p-4 shadow-soft sm:block">
-              <div className="flex items-center gap-3">
-                <span className="grid h-12 w-12 place-items-center rounded-2xl bg-green-50 text-petGreen">
-                  <BellRing className="h-6 w-6" aria-hidden="true" />
-                </span>
-                <div>
-                  <p className="text-xs font-black uppercase tracking-[0.16em] text-slate-400">
-                    Scan alert
-                  </p>
-                  <p className="font-black text-petNavy">Owner notified</p>
-                </div>
-              </div>
-            </div>
-            <div className="relative overflow-hidden rounded-[2rem] border-8 border-white bg-white shadow-soft">
-              <Image
-                src="/images/petlink-hero-dog.png"
-                alt="Dog wearing a PetLink ID tag on its collar"
-                width={900}
-                height={900}
-                priority
-                unoptimized
-                className="aspect-[4/4.35] w-full object-cover"
-              />
-            </div>
-            <div className="absolute -bottom-5 right-6 rounded-3xl bg-petNavy p-4 text-white shadow-soft">
-              <div className="flex items-center gap-3">
-                <span className="grid h-12 w-12 place-items-center rounded-2xl bg-petGold text-petNavy">
-                  <QrCode className="h-6 w-6" aria-hidden="true" />
-                </span>
-                <div>
-                  <p className="text-xs font-black uppercase tracking-[0.16em] text-white/60">
-                    Profile live
-                  </p>
-                  <p className="font-black">Setup in 2 mins</p>
-                </div>
-              </div>
-            </div>
+            <DoodlePetHero />
           </motion.div>
         </div>
       </section>
 
-      <SectionReveal
-        id="how-it-works"
-        className="scroll-mt-28 bg-white px-4 py-20 sm:px-6 lg:px-8"
-      >
+      <DoodleDivider />
+
+      <SectionReveal id="how-it-works" className="scroll-mt-32 px-4 py-20 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-7xl">
-          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-            <div>
-              <p className="text-sm font-black uppercase tracking-[0.2em] text-petGold">
-                Simple as 1-2-3
-              </p>
-              <h2 className="mt-3 max-w-3xl text-3xl font-black tracking-normal text-petNavy sm:text-5xl">
-                Anyone who finds your pet can reach you instantly.
-              </h2>
-            </div>
+          <div className="section-heading">
+            <p>Simple as 1-2-3</p>
+            <h2>Anyone who finds your pet can reach you instantly.</h2>
             <WhatsAppButton />
           </div>
-          <motion.div
-            variants={staggerContainer}
-            className="mt-12 grid gap-5 md:grid-cols-3"
-          >
+          <motion.div variants={staggerContainer} className="mt-12 grid gap-6 md:grid-cols-3">
             {steps.map((step, index) => (
-              <motion.div
-                key={step.title}
-                variants={sectionVariants}
-                className="relative rounded-[1.75rem] border border-slate-100 bg-petBg p-7"
-              >
-                <span className="absolute right-6 top-5 text-6xl font-black text-white">
-                  {index + 1}
-                </span>
-                <span className="relative grid h-14 w-14 place-items-center rounded-2xl bg-petNavy text-petGold shadow-soft">
-                  <step.icon className="h-7 w-7" aria-hidden="true" />
-                </span>
-                <h3 className="relative mt-7 text-xl font-black text-petNavy">
-                  {step.title}
-                </h3>
-                <p className="relative mt-3 font-semibold leading-7 text-slate-600">
-                  {step.body}
-                </p>
+              <motion.div key={step.title} variants={sectionVariants}>
+                <RoughBox
+                  rotate={index % 2 === 0 ? "-1deg" : "1deg"}
+                  className="paper-card relative min-h-full p-7"
+                >
+                  <span className="absolute right-6 top-4 font-display text-7xl font-black text-[rgba(33,31,24,0.08)]">
+                    {index + 1}
+                  </span>
+                  <DoodleIcon className="h-16 w-16 bg-[var(--mustard)] text-[var(--ink)]">
+                    <step.icon className="h-8 w-8" aria-hidden="true" />
+                  </DoodleIcon>
+                  <h3 className="font-display relative mt-7 text-3xl font-black text-[var(--ink)]">
+                    {step.title}
+                  </h3>
+                  <p className="relative mt-3 text-lg font-bold leading-7 text-[var(--muted-ink)]">
+                    {step.body}
+                  </p>
+                </RoughBox>
               </motion.div>
             ))}
           </motion.div>
         </div>
       </SectionReveal>
 
-      <SectionReveal className="px-4 py-20 sm:px-6 lg:px-8">
+      <SectionReveal id="product-demo" className="scroll-mt-32 px-4 py-20 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-7xl">
           <div className="mx-auto max-w-3xl text-center">
-            <p className="text-sm font-black uppercase tracking-[0.2em] text-petBlue">
-              Product Demo
-            </p>
-            <h2 className="mt-3 text-3xl font-black tracking-normal text-petNavy sm:text-5xl">
+            <p className="section-label mx-auto">Product Demo</p>
+            <h2 className="font-display mt-4 text-5xl font-black leading-none text-[var(--ink)] sm:text-7xl">
               What they see when they scan
             </h2>
           </div>
-          <div className="mt-12 grid items-start gap-8 lg:grid-cols-2">
+          <div className="mt-12 grid items-start gap-10 lg:grid-cols-2">
             <motion.div
-              initial={{ opacity: 0, x: -70 }}
-              whileInView={{ opacity: 1, x: 0 }}
+              initial={{ opacity: 0, x: -70, rotate: -3 }}
+              whileInView={{ opacity: 1, x: 0, rotate: -1 }}
               viewport={{ once: true, margin: "-100px" }}
               transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
             >
               <PhoneMockup mode="normal" />
             </motion.div>
             <motion.div
-              initial={{ opacity: 0, x: 70 }}
-              whileInView={{ opacity: 1, x: 0 }}
+              initial={{ opacity: 0, x: 70, rotate: 3 }}
+              whileInView={{ opacity: 1, x: 0, rotate: 1 }}
               viewport={{ once: true, margin: "-100px" }}
               transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1], delay: 0.08 }}
             >
               <PhoneMockup mode="lost" />
             </motion.div>
           </div>
-          <div className="mx-auto mt-10 flex max-w-3xl flex-col items-center gap-5 rounded-[1.75rem] bg-white p-6 text-center shadow-soft">
-            <p className="text-lg font-extrabold leading-8 text-petNavy">
+          <RoughBox className="paper-card mx-auto mt-10 max-w-3xl p-6 text-center">
+            <p className="text-2xl font-black leading-9 text-[var(--ink)]">
               Mark your pet as lost from your phone — profile switches to alert
               mode automatically.
             </p>
-            <WhatsAppButton>Start with PetLink</WhatsAppButton>
-          </div>
+            <div className="mt-6">
+              <WhatsAppButton>Start with PetLink</WhatsAppButton>
+            </div>
+          </RoughBox>
         </div>
       </SectionReveal>
 
-      <SectionReveal
-        id="features"
-        className="scroll-mt-28 bg-white px-4 py-20 sm:px-6 lg:px-8"
-      >
+      <DoodleDivider flip />
+
+      <SectionReveal id="features" className="scroll-mt-32 px-4 py-20 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-7xl">
-          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-            <div>
-              <p className="text-sm font-black uppercase tracking-[0.2em] text-petGold">
-                Features
-              </p>
-              <h2 className="mt-3 max-w-3xl text-3xl font-black tracking-normal text-petNavy sm:text-5xl">
-                Built for the moment your pet needs help.
-              </h2>
-            </div>
+          <div className="section-heading">
+            <p>Features</p>
+            <h2>Built for the moment your pet needs help.</h2>
             <WhatsAppButton>Ask about features</WhatsAppButton>
           </div>
-          <motion.div
-            variants={staggerContainer}
-            className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3"
-          >
-            {features.map((feature) => (
-              <motion.div
-                key={feature.title}
-                variants={sectionVariants}
-                className="group rounded-[1.5rem] border border-slate-100 bg-petBg p-6 transition hover:-translate-y-1 hover:bg-white hover:shadow-soft"
-              >
-                <span className="grid h-[3.25rem] w-[3.25rem] place-items-center rounded-2xl bg-white text-petBlue shadow-sm transition group-hover:bg-petBlue group-hover:text-white">
-                  <feature.icon className="h-6 w-6" aria-hidden="true" />
-                </span>
-                <h3 className="mt-5 text-lg font-black text-petNavy">
-                  {feature.title}
-                </h3>
-                <p className="mt-2 font-semibold leading-7 text-slate-600">
-                  {feature.body}
-                </p>
+          <motion.div variants={staggerContainer} className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {features.map((feature, index) => (
+              <motion.div key={feature.title} variants={sectionVariants}>
+                <RoughBox
+                  rotate={index % 2 ? "0.9deg" : "-0.9deg"}
+                  className="paper-card min-h-full p-6 transition hover:rotate-[-1deg] hover:bg-white"
+                >
+                  <DoodleIcon className="h-14 w-14 bg-[var(--teal)] text-[var(--ink)]">
+                    <feature.icon className="h-7 w-7" aria-hidden="true" />
+                  </DoodleIcon>
+                  <h3 className="font-display mt-5 text-3xl font-black text-[var(--ink)]">
+                    {feature.title}
+                  </h3>
+                  <p className="mt-2 text-lg font-bold leading-7 text-[var(--muted-ink)]">
+                    {feature.body}
+                  </p>
+                </RoughBox>
               </motion.div>
             ))}
           </motion.div>
         </div>
       </SectionReveal>
 
-      <SectionReveal className="px-4 py-20 sm:px-6 lg:px-8">
+      <SectionReveal id="testimonials" className="scroll-mt-32 px-4 py-20 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-7xl">
-          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-            <div>
-              <p className="text-sm font-black uppercase tracking-[0.2em] text-petBlue">
-                Social Proof
-              </p>
-              <h2 className="mt-3 text-3xl font-black tracking-normal text-petNavy sm:text-5xl">
-                Pet owners in Karachi love it
-              </h2>
-            </div>
+          <div className="section-heading">
+            <p>Social Proof</p>
+            <h2>Pet owners in Karachi love it</h2>
             <WhatsAppButton>Join them today</WhatsAppButton>
           </div>
-          <motion.div
-            variants={staggerContainer}
-            className="mt-12 grid gap-5 lg:grid-cols-3"
-          >
-            {testimonials.map((testimonial) => (
-              <motion.figure
-                key={testimonial.name}
-                variants={sectionVariants}
-                className="rounded-[1.75rem] bg-white p-7 shadow-soft"
-              >
-                <div className="flex gap-1 text-petGold" aria-label="5 stars">
-                  {Array.from({ length: 5 }).map((_, index) => (
-                    <Star
-                      key={index}
-                      className="h-5 w-5 fill-current"
-                      aria-hidden="true"
-                    />
-                  ))}
-                </div>
-                <blockquote className="mt-5 text-lg font-bold leading-8 text-petNavy">
-                  &ldquo;{testimonial.quote}&rdquo;
-                </blockquote>
-                <figcaption className="mt-6 text-sm font-black text-slate-500">
-                  {testimonial.name}, {testimonial.city}
-                </figcaption>
+          <motion.div variants={staggerContainer} className="mt-12 grid gap-6 lg:grid-cols-3">
+            {testimonials.map((testimonial, index) => (
+              <motion.figure key={testimonial.name} variants={sectionVariants}>
+                <RoughBox
+                  rotate={index === 1 ? "1.1deg" : "-0.8deg"}
+                  className="paper-card speech-bubble min-h-full p-7"
+                >
+                  <div className="flex gap-1 text-[var(--mustard)]" aria-label="5 stars">
+                    {Array.from({ length: 5 }).map((_, starIndex) => (
+                      <Star key={starIndex} className="h-6 w-6 fill-current" aria-hidden="true" />
+                    ))}
+                  </div>
+                  <blockquote className="mt-5 text-2xl font-black leading-9 text-[var(--ink)]">
+                    &ldquo;{testimonial.quote}&rdquo;
+                  </blockquote>
+                  <figcaption className="font-display mt-6 text-xl font-black text-[var(--muted-ink)]">
+                    {testimonial.name}, {testimonial.city}
+                  </figcaption>
+                </RoughBox>
               </motion.figure>
             ))}
           </motion.div>
         </div>
       </SectionReveal>
 
-      <SectionReveal
-        id="pricing"
-        className="scroll-mt-28 bg-white px-4 py-20 sm:px-6 lg:px-8"
-      >
+      <SectionReveal id="pricing" className="scroll-mt-32 px-4 py-20 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-7xl">
           <div className="mx-auto max-w-3xl text-center">
-            <p className="text-sm font-black uppercase tracking-[0.2em] text-petGold">
-              Pricing
-            </p>
-            <h2 className="mt-3 text-3xl font-black tracking-normal text-petNavy sm:text-5xl">
+            <p className="section-label mx-auto">Pricing</p>
+            <h2 className="font-display mt-4 text-5xl font-black leading-none text-[var(--ink)] sm:text-7xl">
               Choose your tag
             </h2>
-            <p className="mt-4 text-lg font-semibold leading-8 text-slate-600">
+            <p className="mt-5 text-xl font-black leading-8 text-[var(--muted-ink)]">
               Starter and Premium include a physical NFC + QR tag. Premium+
               is an optional monthly care add-on for extra alerts, history, and
               reminders.
             </p>
           </div>
-          <div className="mt-12 grid gap-6 lg:grid-cols-3">
-            {pricing.map((tier) => {
+          <div className="mt-12 grid gap-7 lg:grid-cols-3">
+            {pricing.map((tier, index) => {
               const premium = tier.tone === "premium";
               return (
                 <motion.article
                   key={tier.name}
-                  whileHover={{ y: -8, scale: 1.025 }}
+                  whileHover={{ y: -8, rotate: index % 2 ? -1.5 : 1.5 }}
                   transition={{ type: "spring", stiffness: 260, damping: 20 }}
-                  className={`relative rounded-[2rem] border p-7 shadow-soft ${
-                    premium
-                      ? "border-petGold bg-petNavy text-white"
-                      : "border-slate-100 bg-petBg text-petNavy"
-                  }`}
                 >
-                  {tier.badge ? (
-                    <span className="absolute right-6 top-6 rounded-full bg-petGold px-3 py-1 text-xs font-black uppercase tracking-[0.14em] text-petNavy">
-                      {tier.badge}
-                    </span>
-                  ) : null}
-                  <h3 className="pr-28 text-2xl font-black">{tier.name}</h3>
-                  <p
-                    className={`mt-3 min-h-[3.5rem] text-sm font-bold leading-6 ${
-                      premium ? "text-white/70" : "text-slate-600"
+                  <RoughBox
+                    rotate={index % 2 === 0 ? "-0.8deg" : "0.9deg"}
+                    className={`relative min-h-full p-7 ${
+                      premium
+                        ? "bg-[var(--ink)] text-white"
+                        : "paper-card text-[var(--ink)]"
                     }`}
                   >
-                    {tier.description}
-                  </p>
-                  <div className="mt-6">
-                    <span className="text-4xl font-black tracking-tight">
-                      {tier.price}
-                    </span>
-                    <span
-                      className={`ml-2 text-sm font-extrabold ${
-                        premium ? "text-white/65" : "text-slate-500"
+                    {tier.badge ? (
+                      <span className="doodle-chip absolute right-5 top-5 bg-[var(--mustard)] text-[var(--ink)]">
+                        {tier.badge}
+                      </span>
+                    ) : null}
+                    <h3 className="font-display pr-28 text-4xl font-black">
+                      {tier.name}
+                    </h3>
+                    <p
+                      className={`mt-3 min-h-[4.5rem] text-lg font-bold leading-7 ${
+                        premium ? "text-white/80" : "text-[var(--muted-ink)]"
                       }`}
                     >
-                      {tier.cadence}
-                    </span>
-                  </div>
-                  <ul className="mt-8 space-y-3">
-                    {tier.features.map((feature) => (
-                      <li key={feature} className="flex items-start gap-3 font-bold">
-                        <CheckCircle2
-                          className={`mt-0.5 h-5 w-5 shrink-0 ${
-                            premium ? "text-petGold" : "text-petGreen"
-                          }`}
-                          aria-hidden="true"
-                        />
-                        <span className={premium ? "text-white/88" : "text-slate-600"}>
-                          {feature}
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
-                  {"comingSoon" in tier ? (
-                    <div className="mt-6 rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm font-extrabold leading-6 text-amber-900">
-                      <span className="inline-flex items-center gap-2">
-                        <Sparkles className="h-4 w-4" aria-hidden="true" />
-                        {tier.comingSoon}
+                      {tier.description}
+                    </p>
+                    <div className="mt-6">
+                      <span className="font-display text-5xl font-black">
+                        {tier.price}
+                      </span>
+                      <span
+                        className={`ml-2 text-base font-black ${
+                          premium ? "text-white/70" : "text-[var(--muted-ink)]"
+                        }`}
+                      >
+                        {tier.cadence}
                       </span>
                     </div>
-                  ) : null}
-                  <WhatsAppButton
-                    className={`mt-8 w-full ${
-                      premium ? "py-4 text-base" : "bg-petGreen"
-                    }`}
-                    message={tier.message}
-                  >
-                    {tier.button}
-                  </WhatsAppButton>
+                    <ul className="mt-8 space-y-3">
+                      {tier.features.map((feature) => (
+                        <li key={feature} className="flex items-start gap-3 text-lg font-black">
+                          <CheckCircle2
+                            className={`mt-0.5 h-5 w-5 shrink-0 ${
+                              premium ? "text-[var(--mustard)]" : "text-[#1DAA55]"
+                            }`}
+                            aria-hidden="true"
+                          />
+                          <span className={premium ? "text-white/90" : "text-[var(--muted-ink)]"}>
+                            {feature}
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                    {"comingSoon" in tier ? (
+                      <RoughBox className="mt-6 bg-[var(--mustard)] p-4 text-sm font-black leading-6 text-[var(--ink)]">
+                        <span className="inline-flex items-center gap-2">
+                          <Sparkles className="h-4 w-4" aria-hidden="true" />
+                          {tier.comingSoon}
+                        </span>
+                      </RoughBox>
+                    ) : null}
+                    <WhatsAppButton className="mt-8 w-full" message={tier.message}>
+                      {tier.button}
+                    </WhatsAppButton>
+                  </RoughBox>
                 </motion.article>
               );
             })}
           </div>
           <div className="mx-auto mt-10 max-w-3xl text-center">
-            <p className="text-lg font-extrabold text-petNavy">
+            <p className="text-2xl font-black text-[var(--ink)]">
               Not sure which to pick? Message us on WhatsApp and we&apos;ll help.
             </p>
             <div className="mt-6">
@@ -909,69 +1096,69 @@ export default function Home() {
         </div>
       </SectionReveal>
 
-      <SectionReveal className="px-4 py-20 sm:px-6 lg:px-8">
+      <SectionReveal id="quick-order" className="scroll-mt-32 px-4 py-20 sm:px-6 lg:px-8">
         <div className="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-[0.9fr_1.1fr]">
           <div>
-            <p className="text-sm font-black uppercase tracking-[0.2em] text-petBlue">
-              Quick Order
-            </p>
-            <h2 className="mt-3 text-3xl font-black tracking-normal text-petNavy sm:text-5xl">
+            <p className="section-label">Quick Order</p>
+            <h2 className="font-display mt-4 text-5xl font-black leading-none text-[var(--ink)] sm:text-7xl">
               Tell us your pet&apos;s name. We&apos;ll handle the rest.
             </h2>
-            <p className="mt-5 text-lg font-semibold leading-8 text-slate-600">
+            <p className="mt-5 text-xl font-black leading-8 text-[var(--muted-ink)]">
               Fill this in and your details open as a WhatsApp order message.
             </p>
-            <div className="mt-8 flex items-center gap-4 rounded-[1.5rem] bg-white p-5 shadow-sm">
-              <span className="grid h-14 w-14 place-items-center rounded-2xl bg-amber-50 text-petGold">
-                <Sparkles className="h-7 w-7" aria-hidden="true" />
-              </span>
-              <p className="font-extrabold leading-7 text-petNavy">
-                Best for first-time buyers: Premium metal engraved tag. Add
-                Premium+ only if you want ongoing alerts, history, and reminders.
-              </p>
-            </div>
+            <RoughBox className="mt-8 bg-[var(--teal)] p-5">
+              <div className="flex items-center gap-4">
+                <DoodleIcon className="h-16 w-16 shrink-0 bg-white text-[var(--ink)]">
+                  <Sparkles className="h-8 w-8" aria-hidden="true" />
+                </DoodleIcon>
+                <p className="text-lg font-black leading-7 text-[var(--ink)]">
+                  Best for first-time buyers: Premium metal engraved tag. Add
+                  Premium+ only if you want ongoing alerts, history, and reminders.
+                </p>
+              </div>
+            </RoughBox>
           </div>
           <OrderForm />
         </div>
       </SectionReveal>
 
-      <SectionReveal className="relative overflow-hidden bg-petNavy px-4 py-24 text-white sm:px-6 lg:px-8">
+      <SectionReveal className="relative overflow-hidden bg-[var(--ink)] px-4 py-24 text-white sm:px-6 lg:px-8">
         <PawPrint
-          className="absolute -right-12 top-8 h-72 w-72 rotate-12 text-petGold/10"
+          className="absolute -right-12 top-8 h-72 w-72 rotate-12 text-white/5"
           aria-hidden="true"
         />
         <Heart
-          className="absolute bottom-10 left-8 h-24 w-24 text-white/5"
+          className="absolute bottom-10 left-8 h-24 w-24 text-[var(--coral)]/30"
           aria-hidden="true"
         />
         <div className="relative mx-auto flex max-w-4xl flex-col items-center text-center">
-          <span className="grid h-16 w-16 place-items-center rounded-3xl bg-petGold text-petNavy shadow-glow">
-            <PawPrint className="h-8 w-8" aria-hidden="true" />
-          </span>
-          <h2 className="mt-7 text-4xl font-black tracking-normal sm:text-6xl">
+          <DoodleIcon className="h-20 w-20 bg-[var(--mustard)] text-[var(--ink)]">
+            <PawPrint className="h-10 w-10" aria-hidden="true" />
+          </DoodleIcon>
+          <h2 className="font-display mt-7 text-5xl font-black leading-none sm:text-7xl">
             Peace of mind, always with you.
           </h2>
-          <p className="mt-5 text-xl font-semibold text-white/75">
+          <p className="mt-5 text-2xl font-black text-white/80">
             Because they can&apos;t speak for themselves.
           </p>
           <WhatsAppButton className="mt-8 px-9 py-5 text-lg" pulse />
-          <p className="mt-5 text-sm font-bold text-white/60">
+          <p className="mt-5 text-base font-black text-white/60">
             Usually replies within 1 hour · Karachi, Pakistan
           </p>
         </div>
       </SectionReveal>
 
-      <footer className="bg-white px-4 py-10 sm:px-6 lg:px-8">
+      <footer id="footer" className="scroll-mt-32 px-4 py-10 sm:px-6 lg:px-8">
         <div className="mx-auto flex max-w-7xl flex-col gap-8 md:flex-row md:items-center md:justify-between">
           <div>
             <Logo />
-            <p className="mt-4 font-semibold text-slate-500">
+            <p className="mt-4 text-lg font-black text-[var(--muted-ink)]">
               Made with love for pet owners in Pakistan
             </p>
           </div>
-          <div className="flex flex-wrap gap-4 text-sm font-black text-slate-600">
+          <div className="flex flex-wrap gap-3 text-base font-black text-[var(--ink)]">
             {navLinks.map((link) => (
-              <a key={link.href} href={link.href} className="hover:text-petBlue">
+              <a key={link.href} href={link.href} className="nav-doodle-link bg-white">
                 {link.label}
               </a>
             ))}
@@ -979,18 +1166,18 @@ export default function Home() {
               href={buildWhatsAppUrl("Hi PetLink, I want to order a tag.")}
               target="_blank"
               rel="noreferrer"
-              className="hover:text-petGreen"
+              className="nav-doodle-link bg-white"
             >
               WhatsApp
             </a>
           </div>
-          <p className="text-sm font-bold text-slate-400">
+          <p className="text-base font-black text-[var(--muted-ink)]">
             © 2024 PetLink Pakistan
           </p>
         </div>
       </footer>
 
-      <div className="fixed inset-x-0 bottom-0 z-50 border-t border-green-700/20 bg-white/94 p-3 backdrop-blur-xl md:hidden">
+      <div className="fixed inset-x-0 bottom-0 z-50 bg-[rgba(255,248,226,0.92)] p-3 backdrop-blur-xl md:hidden">
         <WhatsAppButton className="w-full py-4 text-base" pulse>
           Order on WhatsApp →
         </WhatsAppButton>

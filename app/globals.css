@@ -1,13 +1,19 @@
+@import url("https://fonts.googleapis.com/css2?family=Darumadrop+One&family=Gaegu:wght@400;700&display=swap");
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
-  --pet-navy: #1b2a4a;
-  --pet-blue: #2563eb;
-  --pet-gold: #f59e0b;
-  --pet-green: #16a34a;
-  --pet-bg: #f8fafc;
+  --paper: #fff8e2;
+  --paper-deep: #f5e8bd;
+  --ink: #211f18;
+  --muted-ink: #5a5446;
+  --teal: #89c7c3;
+  --coral: #f48a73;
+  --coral-dark: #c65d4c;
+  --mustard: #f5cf55;
+  --green: #1daa55;
 }
 
 * {
@@ -20,9 +26,29 @@ html {
 
 body {
   margin: 0;
-  background: var(--pet-bg);
-  color: var(--pet-navy);
-  font-family: Inter, sans-serif;
+  background:
+    radial-gradient(circle at 12% 18%, rgba(245, 207, 85, 0.18) 0 12%, transparent 13%),
+    radial-gradient(circle at 86% 8%, rgba(244, 138, 115, 0.16) 0 10%, transparent 11%),
+    linear-gradient(115deg, rgba(33, 31, 24, 0.035) 0 1px, transparent 1px 13px),
+    var(--paper);
+  color: var(--ink);
+  font-family: "Gaegu", cursive;
+  font-size: 18px;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.45;
+  background-image:
+    radial-gradient(rgba(33, 31, 24, 0.16) 0.8px, transparent 0.8px),
+    radial-gradient(rgba(33, 31, 24, 0.08) 0.7px, transparent 0.7px);
+  background-position: 0 0, 12px 16px;
+  background-size: 28px 28px, 34px 34px;
+  mix-blend-mode: multiply;
 }
 
 button,
@@ -32,6 +58,303 @@ select {
   font: inherit;
 }
 
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
 ::selection {
-  background: rgba(245, 158, 11, 0.28);
+  background: rgba(245, 207, 85, 0.6);
+}
+
+.font-display {
+  font-family: "Darumadrop One", "Gaegu", cursive;
+  letter-spacing: 0;
+}
+
+.paper-bg {
+  background:
+    radial-gradient(circle at 5% 20%, rgba(137, 199, 195, 0.18) 0 8%, transparent 9%),
+    radial-gradient(circle at 88% 36%, rgba(244, 138, 115, 0.18) 0 9%, transparent 10%),
+    linear-gradient(90deg, rgba(33, 31, 24, 0.03) 1px, transparent 1px),
+    linear-gradient(rgba(33, 31, 24, 0.025) 1px, transparent 1px),
+    var(--paper);
+  background-size: auto, auto, 36px 36px, 36px 36px, auto;
+}
+
+.paper-card {
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.82), rgba(255, 248, 226, 0.92)),
+    var(--paper);
+  box-shadow: 9px 12px 0 rgba(33, 31, 24, 0.1);
+}
+
+.rough-box {
+  position: relative;
+  color: inherit;
+  border-radius: 30px;
+  isolation: isolate;
+}
+
+.rough-box::before {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  z-index: -1;
+  border: 3px solid currentColor;
+  border-radius: 32px 27px 35px 29px;
+  pointer-events: none;
+  transform: rotate(var(--rough-rotate, -0.45deg));
+  filter: url("#roughen");
+}
+
+.rough-logo {
+  border-radius: 18px 15px 20px 16px;
+  box-shadow: 5px 6px 0 rgba(33, 31, 24, 0.12);
+}
+
+.rough-logo::after,
+.rough-circle::after,
+.doodle-icon-button::after,
+.field-doodle::after {
+  content: "";
+}
+
+.rough-logo::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  z-index: 2;
+  border: 3px solid var(--ink);
+  border-radius: 18px 15px 20px 16px;
+  pointer-events: none;
+  filter: url("#tinyRoughen");
+}
+
+.rough-circle {
+  position: relative;
+  border-radius: 999px;
+  box-shadow: 4px 5px 0 rgba(33, 31, 24, 0.12);
+}
+
+.rough-circle::before {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border: 3px solid currentColor;
+  border-radius: 53% 47% 49% 51%;
+  pointer-events: none;
+  filter: url("#tinyRoughen");
+}
+
+.doodle-button,
+.doodle-mini-button,
+.nav-doodle-link,
+.doodle-chip,
+.doodle-icon-button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 0;
+  border-radius: 999px;
+  font-weight: 900;
+  line-height: 1;
+  text-decoration: none;
+  box-shadow: 5px 7px 0 rgba(33, 31, 24, 0.14);
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease,
+    background-color 180ms ease;
+}
+
+.doodle-button {
+  min-height: 3.35rem;
+  padding: 0.9rem 1.45rem;
+}
+
+.doodle-mini-button {
+  min-height: 3rem;
+  padding: 0.75rem 0.85rem;
+  font-size: 0.94rem;
+}
+
+.nav-doodle-link,
+.doodle-chip {
+  min-height: 2.55rem;
+  padding: 0.65rem 1rem;
+  color: var(--ink);
+}
+
+.doodle-icon-button {
+  min-height: 3rem;
+  min-width: 3rem;
+  background: white;
+  color: var(--ink);
+}
+
+.doodle-button::before,
+.doodle-mini-button::before,
+.nav-doodle-link::before,
+.doodle-chip::before,
+.doodle-icon-button::before {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border: 3px solid var(--ink);
+  border-radius: 999px 950px 1020px 930px;
+  pointer-events: none;
+  transform: rotate(var(--rough-rotate, -0.5deg));
+  filter: url("#tinyRoughen");
+}
+
+.doodle-button:hover,
+.doodle-mini-button:hover,
+.nav-doodle-link:hover,
+.doodle-chip:hover,
+.doodle-icon-button:hover {
+  transform: translateY(-2px) rotate(-1deg);
+  box-shadow: 7px 9px 0 rgba(33, 31, 24, 0.16);
+}
+
+.rough-underline {
+  position: relative;
+}
+
+.rough-underline::after {
+  content: "";
+  position: absolute;
+  left: 0.65rem;
+  right: 0.65rem;
+  bottom: -0.38rem;
+  height: 0.32rem;
+  background: var(--coral);
+  border-radius: 999px;
+  transform: rotate(-1deg);
+  filter: url("#tinyRoughen");
+}
+
+.field-label {
+  display: block;
+  color: var(--ink);
+  font-size: 1.12rem;
+  font-weight: 900;
+}
+
+.field-doodle {
+  width: 100%;
+  min-height: 3.35rem;
+  border: 3px solid var(--ink);
+  border-radius: 19px 16px 22px 17px;
+  background: rgba(255, 255, 255, 0.82);
+  padding: 0.85rem 1rem;
+  color: var(--ink);
+  font-size: 1.05rem;
+  font-weight: 900;
+  outline: none;
+  box-shadow: 4px 5px 0 rgba(33, 31, 24, 0.1);
+  filter: url("#tinyRoughen");
+}
+
+.field-doodle:focus {
+  background: white;
+  box-shadow:
+    4px 5px 0 rgba(33, 31, 24, 0.1),
+    0 0 0 5px rgba(245, 207, 85, 0.45);
+}
+
+.rough-phone {
+  border: 7px solid var(--ink);
+  border-radius: 42px 36px 46px 34px;
+  filter: url("#tinyRoughen");
+}
+
+.section-label,
+.section-heading > p {
+  display: inline-flex;
+  width: fit-content;
+  align-items: center;
+  justify-content: center;
+  background: var(--mustard);
+  color: var(--ink);
+  padding: 0.45rem 1rem;
+  font-size: 1rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  transform: rotate(-1deg);
+  filter: url("#tinyRoughen");
+}
+
+.section-heading {
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+}
+
+.section-heading h2 {
+  max-width: 48rem;
+  color: var(--ink);
+  font-family: "Darumadrop One", "Gaegu", cursive;
+  font-size: clamp(3rem, 7vw, 5.9rem);
+  font-weight: 900;
+  letter-spacing: 0;
+  line-height: 0.92;
+}
+
+@media (min-width: 768px) {
+  .section-heading {
+    flex-direction: row;
+    align-items: end;
+    justify-content: space-between;
+  }
+
+  .section-heading > p {
+    align-self: flex-start;
+  }
+}
+
+.speech-bubble::after {
+  content: "";
+  position: absolute;
+  bottom: -24px;
+  left: 42px;
+  width: 55px;
+  height: 35px;
+  background: inherit;
+  clip-path: polygon(0 0, 100% 0, 15% 100%);
+  filter: url("#tinyRoughen");
+}
+
+.doodle-star {
+  position: absolute;
+  width: 4.5rem;
+  height: 4.5rem;
+}
+
+.doodle-star::before,
+.doodle-star::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--mustard);
+  clip-path: polygon(50% 0, 61% 36%, 100% 50%, 61% 64%, 50% 100%, 39% 64%, 0 50%, 39% 36%);
+  filter: url("#roughen");
+}
+
+.doodle-star::after {
+  inset: 12px;
+  background: var(--paper);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
